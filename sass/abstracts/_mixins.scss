@@ -1,0 +1,47 @@
+@mixin clearfix {
+  &::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+}
+
+@mixin absolute-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+// Media Queries
+
+// Usage: @include respond(phone) { ... }  0 - 600px
+// Usage: @include respond(tab-port) { ... } 600 - 900px
+// Usage: @include respond(tab-land) { ... } 900 - 1200px
+// Usage: @include respond(big-desktop) { ... } 1800px +
+
+@mixin respond($breakpoint) {
+  @if $breakpoint == phone {
+    @media only screen and (max-width: 37.5em) {
+      // 600px
+      @content;
+    }
+  } @else if $breakpoint == tab-port {
+    @media only screen and (max-width: 56.25em) {
+      // 900px
+      @content;
+    }
+  } @else if $breakpoint == tab-land {
+    @media only screen and (max-width: 75em) {
+      // 1200px
+      @content;
+    }
+  } @else if $breakpoint == big-desktop {
+    @media only screen and (min-width: 112.5em) {
+      // 1800px
+      @content;
+    }
+  } @else {
+    @warn "No matching breakpoint found for '#{$breakpoint}'.";
+  }
+}
